@@ -1,159 +1,84 @@
-// app/bid-demo/page.tsx
+// app/page.tsx
 'use client';
 
-import { useState } from 'react';
-import BidForm, { BidData } from '@/src/components/BdForm';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
-export default function BidDemoPage() {
-  // State to store submitted bids (for demonstration)
-  const [submittedBids, setSubmittedBids] = useState<BidData[]>([]);
-
-  /**
-   * Handle when a bid is successfully submitted
-   */
-  const handleBidSubmit = (bidData: BidData) => {
-    console.log('Bid received in parent component:', bidData);
-
-    // Add to the list of submitted bids
-    setSubmittedBids((prev) => [...prev, bidData]);
-  };
+export default function HomePage() {
+  const router = useRouter();
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 py-12 px-4 flex flex-col">
-      <div className="max-w-6xl mx-auto flex-grow">
-        {/* Page Header */}
-        <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold text-gray-800 mb-4">
-            🔨 Live Auction Bidding System
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 flex items-center justify-center p-4">
+      <div className="max-w-2xl w-full text-center">
+        {/* Logo/Icon */}
+        <div className="mb-8">
+          <div className="text-6xl mb-4">🏛️</div>
+          <h1 className="text-5xl font-bold text-gray-800 mb-4">
+            Pakistan Airports Authority
           </h1>
-          <p className="text-gray-600 text-lg">
-            Pakistan Airports Authority - Lost & Found Auction
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Left Side: Bid Form */}
-          <div>
-            <BidForm
-              minBid={500}
-              lotName="Smart Watch (Zero Luna)"
-              onBidSubmit={handleBidSubmit}
-            />
-          </div>
-
-          {/* Right Side: Submitted Bids History & Validation Rules */}
-          <div className="space-y-6">
-            {/* Submitted Bids History */}
-            <div className="bg-white rounded-lg shadow-lg p-6">
-              <h3 className="text-xl font-bold text-gray-800 mb-4">
-                📊 Submitted Bids History
-              </h3>
-
-              {submittedBids.length === 0 ? (
-                <div className="text-center py-12 text-gray-400">
-                  <svg
-                    className="w-16 h-16 mx-auto mb-4"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
-                    />
-                  </svg>
-                  <p className="text-lg">No bids yet</p>
-                  <p className="text-sm">Place a bid to see it here!</p>
-                </div>
-              ) : (
-                <div className="space-y-3 max-h-96 overflow-y-auto">
-                  {submittedBids.map((bid, index) => (
-                    <div
-                      key={index}
-                      className="border border-gray-200 rounded-lg p-4 hover:shadow-md transition-shadow"
-                    >
-                      <div className="flex items-center justify-between mb-2">
-                        <span className="font-semibold text-gray-800">
-                          Bid #{submittedBids.length - index}
-                        </span>
-                        <span className="text-xs text-gray-500">
-                          {bid.timestamp.toLocaleTimeString()}
-                        </span>
-                      </div>
-                      <div className="grid grid-cols-2 gap-2 text-sm">
-                        <div>
-                          <span className="text-gray-600">Bidder:</span>
-                          <p className="font-medium text-gray-800">
-                            {bid.userId}
-                          </p>
-                        </div>
-                        <div>
-                          <span className="text-gray-600">Amount:</span>
-                          <p className="font-medium text-green-600">
-                            PKR {bid.amount.toLocaleString()}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            {/* Validation Rules */}
-            <div className="bg-gradient-to-br from-purple-50 to-pink-50 rounded-lg shadow p-6">
-              <h3 className="text-lg font-semibold text-gray-800 mb-3">
-                🛡️ Validation Rules
-              </h3>
-              <ul className="space-y-2 text-sm text-gray-700">
-                <li className="flex items-start">
-                  <span className="text-purple-500 mr-2">•</span>
-                  <span>Bidder must be selected</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="text-purple-500 mr-2">•</span>
-                  <span>Amount must be greater than minimum bid</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="text-purple-500 mr-2">•</span>
-                  <span>Amount must be divisible by 100</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="text-purple-500 mr-2">•</span>
-                  <span>Amount must be a valid number</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="text-purple-500 mr-2">•</span>
-                  <span>Real-time validation on input change</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Footer with Copyright */}
-      <footer className="mt-12 pt-8 border-t border-gray-300">
-        <div className="max-w-6xl mx-auto text-center">
-          <div className="mb-3">
-            <p className="text-gray-700 font-semibold text-lg">
-              Pakistan Airports Authority
-            </p>
-            <p className="text-gray-600 text-sm">
-              Civil Aviation Authority Complex, Jinnah International Airport
-            </p>
-          </div>
-          <p className="text-gray-500 text-sm">
-            © {new Date().getFullYear()} Pakistan Airports Authority. All rights
-            reserved.
-          </p>
-          <p className="text-gray-400 text-xs mt-2">
+          <p className="text-xl text-gray-600">
             Lost & Found Auction Management System
           </p>
         </div>
-      </footer>
+
+        {/* Main CTA Card */}
+        <div className="bg-white rounded-lg shadow-xl p-8 mb-8">
+          <div className="text-5xl mb-6">🔨</div>
+          <h2 className="text-3xl font-bold text-gray-800 mb-4">
+            E-Auction System
+          </h2>
+          <p className="text-gray-600 mb-6">
+            Browse available auction items, view detailed information, and place
+            bids on unclaimed lost & found items from airports across Pakistan.
+          </p>
+
+          <button
+            onClick={() => router.push('/auctions')}
+            className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-8 rounded-lg transition-all transform hover:scale-105 shadow-lg text-lg"
+          >
+            View Available Auctions →
+          </button>
+        </div>
+
+        {/* Features Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+          <div className="bg-white rounded-lg p-6 shadow-md">
+            <div className="text-3xl mb-2">📦</div>
+            <h3 className="font-semibold text-gray-800 mb-1">Browse Items</h3>
+            <p className="text-sm text-gray-600">
+              View all available auction items
+            </p>
+          </div>
+
+          <div className="bg-white rounded-lg p-6 shadow-md">
+            <div className="text-3xl mb-2">💰</div>
+            <h3 className="font-semibold text-gray-800 mb-1">Place Bids</h3>
+            <p className="text-sm text-gray-600">
+              Bid on items you are interested in
+            </p>
+          </div>
+
+          <div className="bg-white rounded-lg p-6 shadow-md">
+            <div className="text-3xl mb-2">✅</div>
+            <h3 className="font-semibold text-gray-800 mb-1">Win Auctions</h3>
+            <p className="text-sm text-gray-600">
+              Get quality items at great prices
+            </p>
+          </div>
+        </div>
+
+        {/* Footer */}
+        <footer className="text-gray-600 text-sm">
+          <p className="font-semibold">Pakistan Airports Authority</p>
+          <p className="text-xs mt-1">
+            Civil Aviation Authority Complex, Jinnah International Airport
+          </p>
+          <p className="text-xs mt-2 text-gray-500">
+            © {new Date().getFullYear()} Pakistan Airports Authority. All rights
+            reserved.
+          </p>
+        </footer>
+      </div>
     </div>
   );
 }

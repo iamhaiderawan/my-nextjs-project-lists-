@@ -1,0 +1,190 @@
+/* src/components/BdForm.module.css */
+
+/* Container */
+.bidForm {
+  width: 100%;
+  max-width: 28rem;
+  margin: 0 auto;
+  background-color: var(--color-background);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: var(--spacing-xl);
+}
+
+/* Header */
+.header {
+  margin-bottom: var(--spacing-xl);
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-heading);
+  margin-bottom: var(--spacing-sm);
+}
+
+.lotInfo {
+  font-size: 0.875rem;
+  color: var(--text-body);
+  margin-bottom: var(--spacing-xs);
+}
+
+.minBid {
+  font-size: 0.875rem;
+  color: var(--color-success);
+  font-weight: 600;
+}
+
+.minBid span {
+  color: var(--color-text);
+}
+
+/* Form */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+/* Labels */
+.label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-label);
+  margin-bottom: var(--spacing-sm);
+}
+
+.required {
+  color: var(--color-danger);
+}
+
+/* Inputs */
+.select {
+  width: 100%;
+  padding: var(--spacing-md);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background-color: var(--color-background);
+  color: var(--text-body);
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+.select:focus {
+  outline: none;
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.selectError {
+  border-color: var(--border-error);
+}
+
+.selectError:focus {
+  border-color: var(--border-error);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+.input {
+  width: 100%;
+  padding: var(--spacing-md);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  background-color: var(--color-background);
+  color: var(--text-body);
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.input::placeholder {
+  color: var(--text-placeholder);
+}
+
+.inputError {
+  border-color: var(--border-error);
+}
+
+.inputError:focus {
+  border-color: var(--border-error);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.1);
+}
+
+/* Error Messages */
+.error {
+  margin-top: var(--spacing-xs);
+  font-size: 0.875rem;
+  color: var(--color-danger);
+}
+
+/* Tip Text */
+.tip {
+  margin-top: var(--spacing-xs);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* Submit Button */
+.submitButton {
+  width: 100%;
+  padding: var(--spacing-md) var(--spacing-lg);
+  background-color: var(--color-primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.submitButton:hover:not(:disabled) {
+  background-color: #2563eb;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.submitButton:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.submitButton:disabled {
+  background-color: var(--color-text-placeholder);
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Status Messages */
+.statusContainer {
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  border: 1px solid;
+}
+
+.successContainer {
+  background-color: var(--bg-success);
+  border-color: #a7f3d0;
+  color: #065f46;
+}
+
+.errorContainer {
+  background-color: var(--bg-error);
+  border-color: #fecaca;
+  color: #991b1b;
+}
+
+.statusTitle {
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: var(--spacing-xs);
+}
+
+.statusMessage {
+  font-size: 0.875rem;
+}
